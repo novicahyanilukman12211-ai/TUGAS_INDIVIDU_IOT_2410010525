@@ -127,7 +127,3 @@ Sistem berhasil melakukan pengiriman data suhu, monitoring melalui Dashboard, se
 Dengan demikian, proyek ini memberikan pemahaman mengenai penerapan protokol MQTT, integrasi Node-RED, dan pemrograman Python dalam sistem Internet of Things.
 
 ---
-
-## Catatan
-
-Pengujian aktuator pada proyek ini menggunakan simulasi program Python. Pengujian tidak dilakukan menggunakan perangkat ESP32 fisik.
