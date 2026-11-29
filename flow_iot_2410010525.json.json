@@ -1,0 +1,278 @@
+[
+    {
+        "id": "a6271f7387a7fa8d",
+        "type": "tab",
+        "label": "TUGAS INDIVIDU - DASHBOARD IOT",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f1be79ae5838e3d2",
+        "type": "mqtt in",
+        "z": "a6271f7387a7fa8d",
+        "name": "Terima Data Suhu",
+        "topic": "iot/2410010525/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker_config",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 320,
+        "wires": [
+            [
+                "8bb108aa6135b1ef",
+                "b6d27a8de93c60ca"
+            ]
+        ]
+    },
+    {
+        "id": "8bb108aa6135b1ef",
+        "type": "ui_gauge",
+        "z": "a6271f7387a7fa8d",
+        "name": "Gauge Suhu",
+        "group": "3eaceb01be147166",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Suhu",
+        "label": "°C",
+        "format": "{{value | number:1}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 390,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "739426383a0df039",
+        "type": "ui_switch",
+        "z": "a6271f7387a7fa8d",
+        "name": "Switch Relay",
+        "label": "Kontrol Relay",
+        "tooltip": "Kontrol ON/OFF Relay",
+        "group": "3eaceb01be147166",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410010525/aktuator/relay",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 570,
+        "y": 320,
+        "wires": [
+            [
+                "510d4bdc62d6552a"
+            ]
+        ]
+    },
+    {
+        "id": "4dd0334fbab759cb",
+        "type": "ui_slider",
+        "z": "a6271f7387a7fa8d",
+        "name": "Slider PWM",
+        "label": "PWM LED",
+        "tooltip": "Atur Kecerahan LED",
+        "group": "3eaceb01be147166",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "all",
+        "topic": "iot/2410010525/aktuator/pwm",
+        "topicType": "msg",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "className": "",
+        "x": 570,
+        "y": 400,
+        "wires": [
+            [
+                "84540d8c63a5e9a1"
+            ]
+        ]
+    },
+    {
+        "id": "510d4bdc62d6552a",
+        "type": "function",
+        "z": "a6271f7387a7fa8d",
+        "name": "Konversi Relay",
+        "func": "\nif (msg.payload === true) {\n    msg.payload = \"ON\";\n} else {\n    msg.payload = \"OFF\";\n}\n\nmsg.topic = \"iot/2410010525/aktuator/relay\";\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 320,
+        "wires": [
+            [
+                "fad5b9676361f8dc"
+            ]
+        ]
+    },
+    {
+        "id": "fad5b9676361f8dc",
+        "type": "mqtt out",
+        "z": "a6271f7387a7fa8d",
+        "name": "Kirim Perintah Relay",
+        "topic": "iot/2410010525/aktuator/relay",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker_config",
+        "x": 980,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "84540d8c63a5e9a1",
+        "type": "mqtt out",
+        "z": "a6271f7387a7fa8d",
+        "name": "Kirim Nilai PWM",
+        "topic": "iot/2410010525/aktuator/pwm",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker_config",
+        "x": 780,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "b6d27a8de93c60ca",
+        "type": "debug",
+        "z": "a6271f7387a7fa8d",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "37ecd86f74955e53",
+        "type": "inject",
+        "z": "a6271f7387a7fa8d",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "30",
+        "payloadType": "num",
+        "x": 410,
+        "y": 240,
+        "wires": [
+            [
+                "8bb108aa6135b1ef",
+                "b6d27a8de93c60ca"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_broker_config",
+        "type": "mqtt-broker",
+        "name": "Local Mosquitto",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "node-red-backend",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": 15,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "3eaceb01be147166",
+        "type": "ui_group",
+        "name": "Monitoring Suhu",
+        "tab": "bd797a8dab356c8e",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "bd797a8dab356c8e",
+        "type": "ui_tab",
+        "name": "Monitoring IoT",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "5be8863cd3af778e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
